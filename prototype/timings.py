@@ -5,16 +5,19 @@ Run with the spike voice env:
 """
 
 import json
+import sys
 import time
 from pathlib import Path
 
 import mlx_whisper
 
 HERE = Path(__file__).parent
-OUT = HERE / "out"
+# optional: path to another reel file (default: reel.json); its outputs go to out/<slug>/
+REEL = Path(next((a for a in sys.argv[1:] if a.endswith(".json")), HERE / "reel.json"))
+OUT = HERE / "out" if REEL.resolve() == (HERE / "reel.json").resolve() else HERE / "out" / json.loads(REEL.read_text())["slug"]
 MODEL = "mlx-community/whisper-small.en-mlx"
 
-reel = json.loads((HERE / "reel.json").read_text())
+reel = json.loads(REEL.read_text())
 script = " ".join(b["narration"] for b in reel["beats"])
 
 t0 = time.time()

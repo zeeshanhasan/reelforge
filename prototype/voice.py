@@ -5,6 +5,7 @@ Run with the spike voice env:
 """
 
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -13,12 +14,14 @@ import soundfile as sf
 from mlx_audio.tts.utils import load_model
 
 HERE = Path(__file__).parent
-OUT = HERE / "out"
+# optional: path to another reel file (default: reel.json); its outputs go to out/<slug>/
+REEL = Path(next((a for a in sys.argv[1:] if a.endswith(".json")), HERE / "reel.json"))
+OUT = HERE / "out" if REEL.resolve() == (HERE / "reel.json").resolve() else HERE / "out" / json.loads(REEL.read_text())["slug"]
 SR = 24_000
 GAP_S = 0.35  # pause between beats
 
-reel = json.loads((HERE / "reel.json").read_text())
-OUT.mkdir(exist_ok=True)
+reel = json.loads(REEL.read_text())
+OUT.mkdir(parents=True, exist_ok=True)
 
 t0 = time.time()
 model = load_model("mlx-community/Kokoro-82M-bf16")

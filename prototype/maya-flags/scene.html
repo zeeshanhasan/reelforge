@@ -1,0 +1,301 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Fraunces"; src: url(../../content/brand/fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Plex"; src: url(../../content/brand/fonts/plex-sans-400.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url(../../content/brand/fonts/plex-sans-500.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Plex"; src: url(../../content/brand/fonts/plex-sans-600.woff2) format("woff2"); font-weight: 600; }
+
+/* Part 2 uses the Mock room's own dark look, so the reel matches the product */
+:root {
+  --bg: #101312; --panel: #151918; --tile: #1C201F; --edge: #2A302E; --mint: #5FBBA6; --mint-ink: #0E1B18;
+  --red: #C0332F; --flag-red: #D43D2F; --flag-green: #1E8E6E; --text: #F2F4F3; --dim: #9AA3A0;
+  /* safe area: clear of the platforms' own buttons and caption text */
+  --left: 72px; --right: 150px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+body { font-family: "Plex", sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
+.serif { font-family: "Fraunces"; font-weight: 600; letter-spacing: -1.5px; line-height: 1.05; }
+.abs { position: absolute; }
+
+/* ---------- part 1: Maya full screen ---------- */
+#p1 { position: absolute; inset: 0; overflow: hidden; }
+#frame { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 30%; }
+#shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.3) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 46%, rgba(0,0,0,.6) 68%, rgba(0,0,0,.8) 100%); }
+#logo { z-index: 20; position: absolute; top: 260px; left: var(--left); display: flex; align-items: center; gap: 16px; }
+#logo .mark { width: 60px; height: 60px; border-radius: 14px; background: #fff; color: #0D5E4C; font-family: "Fraunces"; font-weight: 500; font-size: 40px; display: grid; place-items: center; }
+#logo .word { font-family: "Fraunces"; font-size: 44px; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
+
+#flags { position: absolute; left: var(--left); top: 1010px; }
+.flag { display: inline-block; font-family: "Fraunces"; font-weight: 700; font-size: 104px; letter-spacing: -2px; line-height: 1; padding: 18px 34px 24px; border-radius: 22px; color: #fff; margin-bottom: 20px; }
+.flag.r { background: var(--flag-red); transform-origin: 0 50%; }
+.flag.g { background: var(--flag-green); transform-origin: 0 50%; }
+#edition { font-size: 46px; font-weight: 600; margin-top: 14px; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+
+#quote { position: absolute; left: var(--left); top: 1130px; width: 830px; background: #fff; color: #1B1F1D; border-radius: 28px; padding: 30px 40px 38px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+#quote .who { font-size: 28px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #6C7572; margin-bottom: 10px; }
+#quote .line { font-size: 80px; }
+#quote .line.long { font-size: 62px; }
+#stamp.g { background: var(--flag-green); }
+#quote .line .w { opacity: .18; }
+#quote .line .w.lit { opacity: 1; }
+#stamp { position: absolute; right: 190px; top: 1050px; font-family: "Fraunces"; font-weight: 700; font-size: 64px; letter-spacing: -1px; color: #fff; background: var(--flag-red); padding: 12px 30px 18px; border-radius: 18px; box-shadow: 0 16px 40px rgba(0,0,0,.4); transform-origin: 50% 50%; }
+#why { position: absolute; left: var(--left); top: 1380px; width: 858px; font-size: 50px; font-weight: 600; line-height: 1.2; text-shadow: 0 2px 16px rgba(0,0,0,.7); }
+#why span { opacity: 0; }
+#why.big { font-size: 68px; }
+
+/* ---------- part 2: the Mock room call ---------- */
+#p2 { position: absolute; inset: 0; background: var(--bg); z-index: 10; }
+#copy { position: absolute; left: var(--left); top: 356px; width: 890px; }
+#copy .kick { font-size: 30px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--mint); margin-bottom: 16px; }
+#copy .head { position: absolute; top: 56px; left: 0; width: 890px; font-size: 74px; }
+#copy .head em { font-style: normal; color: var(--mint); }
+
+#call { position: absolute; left: 36px; top: 640px; width: 1008px; height: 850px; background: var(--panel); border: 2px solid var(--edge); border-radius: 30px; overflow: hidden; }
+#bar { position: absolute; left: 0; right: 0; top: 0; height: 74px; border-bottom: 2px solid var(--edge); display: flex; align-items: center; justify-content: space-between; padding: 0 28px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 26px; color: var(--dim); }
+#bar b { color: var(--text); font-weight: 500; }
+#bar .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--red); margin-right: 14px; }
+.tile { position: absolute; top: 92px; width: 478px; height: 520px; border-radius: 22px; background: var(--tile); overflow: hidden; border: 4px solid transparent; }
+#tMaya { left: 18px; } #tYou { left: 508px; }
+.tile.live { border-color: var(--mint); }
+.tile .chip { position: absolute; left: 16px; bottom: 16px; background: rgba(8,10,10,.82); color: var(--text); font-size: 25px; font-weight: 500; padding: 7px 14px; border-radius: 8px; }
+#avatar { position: absolute; left: 50%; top: 46%; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; background: var(--mint); color: var(--mint-ink); font-family: "Fraunces"; font-weight: 600; font-size: 96px; display: grid; place-items: center; }
+.pulse { position: absolute; left: 50%; top: 46%; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; border: 5px solid var(--mint); opacity: 0; }
+#cand { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+#said { position: absolute; left: 40px; right: 40px; top: 636px; height: 96px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 32px; line-height: 1.3; color: var(--text); }
+#said .who { font-weight: 600; margin-right: 12px; }
+#said .who.m { color: var(--mint); }
+#ctrl { position: absolute; left: 0; right: 0; top: 742px; display: flex; justify-content: center; align-items: center; gap: 20px; }
+.btn { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: #2A2F2E; border: 2px solid #5A625F; }
+.btn.red { background: var(--red); border-color: var(--red); }
+.btn.lit { background: #DDE9E5; border-color: #DDE9E5; }
+.btn svg { width: 34px; height: 34px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.btn.lit svg { stroke: #1B1F1D; }
+.leave { height: 76px; padding: 0 34px; border-radius: 38px; background: var(--red); display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 600; }
+.leave svg { width: 34px; height: 34px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+#score { position: absolute; left: 18px; right: 18px; top: 330px; height: 500px; background: #F4F7F6; color: #1B1F1D; border-radius: 24px; padding: 30px 36px; box-shadow: 0 -20px 60px rgba(0,0,0,.5); }
+#score .lab { display: flex; justify-content: space-between; font-size: 26px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #6C7572; }
+#score .row { display: flex; align-items: center; gap: 36px; margin-top: 22px; }
+#score .ringbox { position: relative; width: 230px; height: 230px; flex: none; }
+#score .num { position: absolute; inset: 0; display: grid; place-items: center; font-family: "Fraunces"; font-weight: 600; font-size: 70px; letter-spacing: -1px; }
+#score .num small { font-size: 30px; color: #6C7572; font-weight: 500; letter-spacing: 0; }
+#score h3 { font-family: "Fraunces"; font-weight: 600; font-size: 46px; letter-spacing: -1px; line-height: 1.1; }
+#score p.q { font-size: 28px; color: #515956; margin-top: 10px; line-height: 1.3; }
+#score .fix { margin-top: 24px; background: #DCEFE9; border-radius: 16px; padding: 18px 24px; }
+#score .fix .t { font-size: 24px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #0D5E4C; }
+#score .fix .b { font-size: 34px; font-weight: 600; margin-top: 6px; }
+
+#end { position: absolute; inset: 0; background: var(--bg); z-index: 15; }
+#end .av { position: absolute; left: var(--left); top: 600px; width: 150px; height: 150px; border-radius: 50%; background: var(--mint); color: var(--mint-ink); font-family: "Fraunces"; font-weight: 600; font-size: 74px; display: grid; place-items: center; }
+#end .h { position: absolute; left: var(--left); top: 800px; width: 860px; font-size: 92px; }
+#end .h em { font-style: normal; color: var(--mint); }
+#end .pill { position: absolute; left: var(--left); top: 1130px; background: var(--mint); color: var(--mint-ink); font-size: 44px; font-weight: 600; padding: 22px 44px; border-radius: 60px; }
+#end .url { position: absolute; left: var(--left); top: 1270px; font-family: "Fraunces"; font-weight: 600; font-size: 84px; letter-spacing: -1.5px; }
+</style>
+</head>
+<body>
+<div id="logo"><div class="mark">P</div><div class="word">prept</div></div>
+
+<div id="p1">
+  <img id="frame">
+  <div id="shade"></div>
+  <div id="flags">
+    <div><span class="flag r" id="fr">Red flag</span></div>
+    <div><span class="flag g" id="fg">Green flag</span></div>
+    <div id="edition">Interview edition</div>
+  </div>
+  <div id="quote">
+    <div class="who">The answer</div>
+    <div class="line serif" id="qline"></div>
+  </div>
+  <div id="stamp"></div>
+  <div id="why"></div>
+</div>
+
+<div id="p2">
+  <div id="copy">
+    <div class="kick">Mock room</div>
+    <div class="head serif" data-beat="mock">Master your <em>interview practice.</em></div>
+    <div class="head serif" data-beat="call">A live <em>video and audio call</em> with Maya.</div>
+    <div class="head serif" data-beat="questions">Real interview questions, <em>answered out loud.</em></div>
+    <div class="head serif" data-beat="score">Then see exactly <em>how you performed.</em></div>
+  </div>
+
+  <div id="call">
+    <div id="bar"><span><span class="dot"></span><b>Recruiter call</b>&nbsp; <span id="clock">0:12</span></span><span id="qn">Question 1 of 4</span></div>
+    <div class="tile" id="tMaya">
+      <div class="pulse" id="pu1"></div><div class="pulse" id="pu2"></div>
+      <div id="avatar">M</div>
+      <div class="chip">Maya · Recruiter</div>
+    </div>
+    <div class="tile" id="tYou">
+      <img id="cand">
+      <div class="chip">You</div>
+    </div>
+    <div id="said"></div>
+    <div id="ctrl">
+      <div class="btn"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4"/></svg></div>
+      <div class="btn lit"><svg viewBox="0 0 24 24"><path d="M16 10l6-3v10l-6-3"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></div>
+      <div class="btn lit"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3"/></svg></div>
+      <div class="leave"><svg viewBox="0 0 24 24"><path d="M3 14c0-2 4-4 9-4s9 2 9 4v1.5l-4 .5-1-3h-8l-1 3-4-.5z"/></svg>Leave call</div>
+    </div>
+    <div id="score">
+      <div class="lab"><span>How you performed</span><span>Sample</span></div>
+      <div class="row">
+        <div class="ringbox">
+          <svg width="230" height="230" viewBox="0 0 230 230"><circle cx="115" cy="115" r="98" fill="none" stroke="#DCE4E1" stroke-width="18"/><circle id="arc" cx="115" cy="115" r="98" fill="none" stroke="#1E8E6E" stroke-width="18" stroke-linecap="round" transform="rotate(-90 115 115)"/></svg>
+          <div class="num"><span><span id="count">0.0</span><small>/10</small></span></div>
+        </div>
+        <div>
+          <h3 id="sTopic"></h3>
+          <p class="q" id="sNote"></p>
+        </div>
+      </div>
+      <div class="fix"><div class="t">One change that would raise it</div><div class="b" id="sFix"></div></div>
+    </div>
+  </div>
+</div>
+
+<div id="end">
+  <div class="av">M</div>
+  <div class="h serif">Practise with Maya <em>before it counts.</em></div>
+  <div class="pill">Try it free</div>
+  <div class="url">prept.fyi</div>
+</div>
+
+<script>
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+const back = p => { const c = 1.9; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+const $ = id => document.getElementById(id);
+const CAND_FRAMES = 122;  // out/<slug>/cand, made by build.py
+let W, B, FR, FPS, T = {}, qWords = [];
+const beat = id => B.find(b => b.id === id);
+const ramp = (t, at, d = 0.3) => clamp((t - at) / d, 0, 1);
+
+let V, whys = [];  // this version's text, from "vars" in the reel file
+
+function init(data) {
+  W = data.words; B = data.beats; FR = data.frames; FPS = data.fps;
+  // spoken moments in part 1, found by word so they follow the audio
+  const find = (word, after = 0, nth = 0) => W.filter(w => w.start >= after && norm(w.w) === word)[nth];
+  V = data.vars;
+  const bq = beat("quote"), bv = beat("verdict");
+  const need = { red: find("red"), green: find("green"), edition: find("interview"),
+    verdict: find(V.flag, bv.start - 0.1) };
+  let bound = 0;
+  for (const [k, w] of Object.entries(need)) { if (w) bound++; T[k] = w ? w.start : null; }
+  if (T.verdict === null) T.verdict = bv.start + 0.12;
+  $("qline").textContent = `\u201C${V.quote}\u201D`;
+  $("qline").classList.toggle("long", V.quote.length > 24);
+  $("stamp").textContent = V.flag === "red" ? "Red flag" : "Green flag";
+  $("stamp").classList.toggle("g", V.flag === "green");
+  $("sTopic").textContent = V.topic; $("sNote").textContent = V.note; $("sFix").textContent = V.fix;
+  // the reason: each part shows on its first spoken word
+  $("why").classList.toggle("big", V.why.length === 1);
+  let after = T.verdict + 0.15;
+  V.why.forEach((text, i) => {
+    const s = document.createElement("span"); s.textContent = text; $("why").append(s, " ");
+    const w = find(norm(text.split(/\s+/)[0]), after);
+    if (w) { bound++; after = w.start + 0.1; }
+    whys.push({ s, at: w ? w.start : after + 0.4 * i });
+  });
+  // quote: each word lights as she says it
+  const el = $("qline"), toks = el.textContent.trim().split(/\s+/); el.textContent = "";
+  let k = W.findIndex(w => w.start >= bq.start - 0.08);
+  toks.forEach((tok, i) => {
+    const s = document.createElement("span"); s.className = "w"; s.textContent = tok; el.append(s);
+    if (i < toks.length - 1) el.append(" ");
+    const j = W.findIndex((w, x) => x >= k && norm(w.w) === norm(tok));
+    if (j >= 0) { k = j + 1; bound++; qWords.push({ s, at: W[j].start }); }
+  });
+  return { words: W.length, bound, T };
+}
+
+function vis(el, o, tr) {
+  el.style.display = o > 0.001 ? "" : "none"; el.style.opacity = o;
+  if (tr !== undefined) el.style.transform = tr;
+}
+
+async function setImg(img, src) {
+  if (img.getAttribute("src") !== src) { img.setAttribute("src", src); await img.decode().catch(() => {}); }
+}
+
+async function seek(t) {
+  const p2at = beat("mock").start, ctaAt = beat("cta").start;
+  const b = B.find(b => t < b.end) || B[B.length - 1];
+
+  // ---------- part 1 ----------
+  const n = clamp(Math.round(t * FPS) + 1, 1, FR.count);
+  await setImg($("frame"), `${FR.url}/f_${String(n).padStart(5, "0")}.jpg`);
+  const bq = beat("quote"), bv = beat("verdict");
+  $("frame").style.transform = `scale(${t < bq.start ? 1 + 0.04 * t / bq.start : 1 + 0.05 * (t - bq.start) / (p2at - bq.start)})`;
+
+  const inFlag = t < bq.start;
+  vis($("flags"), inFlag ? 1 : 0);
+  const pr = back(ramp(t, T.red - 0.02, 0.28)), pg = back(ramp(t, T.green - 0.05, 0.28));
+  vis($("fr"), ramp(t, T.red - 0.02, 0.1), `scale(${0.6 + 0.4 * pr})`);
+  vis($("fg"), ramp(t, T.green - 0.05, 0.1), `scale(${0.6 + 0.4 * pg})`);
+  const pe = easeOut(ramp(t, T.edition - 0.05));
+  vis($("edition"), pe, `translateY(${(1 - pe) * 24}px)`);
+
+  const pq = easeOut(ramp(t, bq.start));
+  vis($("quote"), t >= bq.start ? pq : 0, `translateY(${(1 - pq) * 50}px)`);
+  for (const { s, at } of qWords) s.classList.toggle("lit", t >= at - 0.04);
+  const ps = ramp(t, T.verdict - 0.04, 0.22);
+  vis($("stamp"), ps > 0 ? 1 : 0, `rotate(-7deg) scale(${ps > 0 ? 2.2 - 1.2 * easeOut(ps) : 1})`);
+  for (const { s, at } of whys) s.style.opacity = easeOut(ramp(t, at - 0.05, 0.25));
+  vis($("why"), t >= bv.start ? 1 : 0);
+
+  // ---------- part 2 ----------
+  const slide = easeOut(ramp(t, p2at - 0.05, 0.4));
+  vis($("p2"), slide > 0 ? 1 : 0, `translateY(${(1 - slide) * 1920}px)`);
+  const lt = t - p2at;
+  if (lt > -0.1) {
+    // candidate clip plays forward then backward, so it never jumps
+    const f = Math.max(0, Math.round(lt * FPS)), span = CAND_FRAMES - 1, m = f % (2 * span);
+    await setImg($("cand"), FR.url.replace(/frames$/, "cand") + `/f_${String(1 + (m <= span ? m : 2 * span - m)).padStart(5, "0")}.jpg`);
+  }
+  for (const h of document.querySelectorAll("#copy .head")) {
+    const hb = beat(h.dataset.beat), on = b.id === h.dataset.beat || (h.dataset.beat === "score" && t >= hb.start);
+    const q = easeOut(ramp(t, hb.start, 0.3));
+    vis(h, on ? q : 0, `translateY(${(1 - q) * 28}px)`);
+  }
+  const secs = 12 + Math.max(0, Math.floor(lt));
+  $("clock").textContent = `0:${String(secs).padStart(2, "0")}`;
+
+  const bc = beat("call"), bqn = beat("questions"), bs = beat("score");
+  const mayaTalks = t >= bc.start && t < bqn.start, youTalk = t >= bqn.start && t < bs.start + 0.3;
+  $("tMaya").classList.toggle("live", mayaTalks);
+  $("tYou").classList.toggle("live", youTalk);
+  [["pu1", 0], ["pu2", 0.5]].forEach(([id, off]) => {
+    const ph = ((t - bc.start) / 1.0 + off) % 1;
+    vis($(id), mayaTalks ? (1 - ph) * 0.7 : 0, `scale(${1 + 0.45 * ph})`);
+  });
+  const type = (text, from, dur) => text.slice(0, Math.ceil(text.length * clamp((t - from) / dur, 0, 1)));
+  $("said").innerHTML = t < bc.start ? ""
+    : t < bqn.start ? `<span><span class="who m">Maya</span>${type(V.ask, bc.start, 1.5)}</span>`
+    : `<span><span class="who">You</span>${type(V.reply, bqn.start + 0.15, 1.7)}</span>`;
+
+  const sc = easeOut(ramp(t, bs.start + 0.1, 0.45)), st = t - bs.start - 0.3;
+  vis($("score"), t >= bs.start + 0.1 ? 1 : 0, `translateY(${(1 - sc) * 560}px)`);
+  const g = easeOut(clamp(st / 0.9, 0, 1)), C = 2 * Math.PI * 98;
+  $("arc").setAttribute("stroke-dasharray", `${C * 0.75 * g} ${C}`);
+  $("count").textContent = (7.5 * g).toFixed(1);
+
+  // ---------- end card ----------
+  const e = ramp(t, ctaAt - 0.05, 0.3);
+  vis($("end"), e);
+  [".av", ".h", ".pill", ".url"].forEach((sel, i) => {
+    const q = easeOut(ramp(t, ctaAt + 0.08 + 0.14 * i, 0.4));
+    vis($("end").querySelector(sel), q, `translateY(${(1 - q) * 36}px)`);
+  });
+}
+</script>
+</body>
+</html>

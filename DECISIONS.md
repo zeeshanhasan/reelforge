@@ -141,3 +141,17 @@ alternatives rejected, and the spec it came from.
 - **Rejected:** Rebuilding ffmpeg with libass (setup burden on both Macs); a separate subtitle
   strip that repeats the on-screen text.
 - **Spec:** spec-01 (found while prototyping the faceless reel)
+
+### D-015 · Finished reels and their captions are stored in git
+
+- **Date:** 2026-12-26
+- **Decision:** Each finished reel (`reels/<slug>.mp4`) and its captions (`reels/<slug>.txt`)
+  are committed, with one row per reel in `reels/index.md`. Working files (frames, audio,
+  voice takes under `prototype/out/`) and raw presenter clips stay out of git. Reels are made
+  through the `make-reel` skill in `.claude/skills/`.
+- **Why:** Zeeshan and Sarosh both need to see what has been made and posted without passing
+  files around. Changes the "generated video is local only" rule for finished reels only.
+- **Watch:** About 4.7 MB per reel. At four a day the repo grows by roughly 7 GB a year, so
+  older reels must move to GitHub Releases or Drive before the repo nears 1 GB. The repo is
+  public.
+- **Spec:** spec-01 (decided by Zeeshan while packaging the flag reels for Sarosh)

@@ -13,9 +13,12 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).parent
-OUT = HERE / "out"
-FPS = 30
-TAIL_S = 1.2  # hold the end card after the voice stops
+# optional: path to another reel file (default: reel.json); its outputs go to out/<slug>/
+REEL = Path(next((a for a in sys.argv[1:] if a.endswith(".json")), HERE / "reel.json"))
+OUT = HERE / "out" if REEL.resolve() == (HERE / "reel.json").resolve() else HERE / "out" / json.loads(REEL.read_text())["slug"]
+reel = json.loads(REEL.read_text())
+FPS = reel.get("fps", 30)
+TAIL_S = reel.get("tail", 1.2)  # hold the end card after the voice stops
 
 words = json.loads((OUT / "words.json").read_text())
 beats = json.loads((OUT / "beats.json").read_text())
@@ -27,14 +30,22 @@ stills = "--stills" in sys.argv
 with sync_playwright() as p:
     browser = p.chromium.launch()
     page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
-    page.goto((HERE / "scene.html").resolve().as_uri())
+    page.goto((HERE / reel.get("scene", "scene.html")).resolve().as_uri())
     page.evaluate("document.fonts.ready")
-    info = page.evaluate("d => init(d)", {"words": words, "beats": beats, "end": voice_end})
-    print(f"bound {info['bound']} of {info['words']} spoken words; unbound: {info['unbound']}")
+    data = {"words": words, "beats": beats, "end": voice_end, "fps": FPS, "vars": reel.get("vars", {})}
+    if reel.get("presenter_frames"):  # image frames of a lip-synced presenter
+        fdir = (HERE / reel["presenter_frames"]).resolve()
+        data["frames"] = {"url": fdir.as_uri(), "count": len(list(fdir.glob("f_*.jpg")))}
+    info = page.evaluate("d => init(d)", data)
+    print(f"bound {info['bound']} of {info['words']} spoken words to on-screen text; {info}")
 
     if stills:
-        for name, t in [("hook", 3.6), ("question", 7.6), ("answer_a", 15.8), ("answer_b", 27.4), ("why", 31.6), ("cta", end - 0.1)]:
-            page.evaluate("t => seek(t)", t)
+        for b in beats:  # one still near the end of each beat, plus the final frame
+            name, t = b["id"], b["end"] - 0.15
+            page.evaluate("async t => await seek(t)", t)
+            page.screenshot(path=str(OUT / f"still_{name}.png"))
+        for name, t in [("final", end - 0.1)]:
+            page.evaluate("async t => await seek(t)", t)
             page.screenshot(path=str(OUT / f"still_{name}.png"))
         browser.close()
         sys.exit()
@@ -55,7 +66,7 @@ with sync_playwright() as p:
     )
     t0 = time.time()
     for i in range(n_frames):
-        page.evaluate("t => seek(t)", i / FPS)
+        page.evaluate("async t => await seek(t)", i / FPS)
         ffmpeg.stdin.write(page.screenshot(type="png"))
         if i % 150 == 0:
             print(f"frame {i}/{n_frames}  {time.time() - t0:.0f}s", flush=True)

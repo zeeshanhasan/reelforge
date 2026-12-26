@@ -1,0 +1,78 @@
+{
+  "slug": "maya-flags",
+  "topic": "Red flag, green flag: \"I'm a perfectionist.\" then the Mock room",
+  "scene": "maya-flags/scene.html",
+  "presenter_frames": "out/maya-flags/frames",
+  "fps": 24,
+  "tail": 1.6,
+  "note": "Assets come from maya-flags/build.py: part 1 is the raw clip, part 2 is new lines in a clone of the same voice.",
+  "clips": {
+    "maya": "prept-7.mp4",
+    "candidate": "prept-5.mp4"
+  },
+  "vars": {
+    "quote": "I'm a perfectionist.",
+    "flag": "red",
+    "why": [
+      "Everyone says it.",
+      "Nobody believes it."
+    ],
+    "ask": "Great. To start, tell me a bit about yourself.",
+    "reply": "Sure. I'm a product designer with six years in fintech.",
+    "topic": "Tell me about yourself",
+    "note": "Clear start. The result came too late.",
+    "fix": "Lead with what you did."
+  },
+  "part1": {
+    "intro": [
+      0,
+      70
+    ],
+    "answer": [
+      70,
+      147
+    ],
+    "verdict_at": 4.32
+  },
+  "candidate": {
+    "from": 120,
+    "to": 242
+  },
+  "voiceover": {
+    "model": "mlx-community/chatterbox-turbo-fp16",
+    "ref": {
+      "from": 4.3,
+      "to": 15.0
+    },
+    "lead": 0.3,
+    "gap": 0.22,
+    "lines": [
+      {
+        "id": "mock",
+        "say": "Master your interview practice in the Mock Room."
+      },
+      {
+        "id": "call",
+        "say": "It's a live video and audio call with me, Maya."
+      },
+      {
+        "id": "questions",
+        "say": "Real interview questions, answered out loud."
+      },
+      {
+        "id": "score",
+        "say": "Then you see exactly how you performed."
+      },
+      {
+        "id": "cta",
+        "say": "Try it free, at prept dot F Y I."
+      }
+    ],
+    "takes": "out/maya-flags"
+  },
+  "post_text": {
+    "instagram": "\"I'm a perfectionist.\" Red flag. Everyone says it, nobody believes it.\n\nFind out how your answers land before the real interview: a live video and audio call with Maya in the Mock room, then a score on how you did.\n\nSend this to someone with an interview coming up.\n\nTry it free at prept.fyi\n\n#interviewtips #jobinterview #jobsearch #interviewprep #careeradvice",
+    "tiktok": "\"I'm a perfectionist.\" Red flag. Practise your answer on a live call with Maya. #interviewtips #jobinterview #careertok #interviewprep",
+    "linkedin": "\"I'm a perfectionist.\"\n\nRed flag. Everyone says it, nobody believes it.\n\nYou only find out how an answer lands by saying it out loud to someone who asks follow-up questions.\n\nThat is what the Mock room in Prept is: a live video and audio call with Maya, real interview questions, and a score on how you performed.\n\nWhich interview answer do you wish you could take back?\n\nTry it free: prept.fyi"
+  }
+}

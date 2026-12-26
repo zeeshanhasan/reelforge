@@ -1,0 +1,83 @@
+{
+  "slug": "maya-mix",
+  "topic": "Maya opens, Prept's screens carry the middle",
+  "scene": "maya-intro/scene_mix.html",
+  "presenter_frames": "out/maya-mix/frames",
+  "fps": 24,
+  "tail": 0,
+  "note": "No voice step: the audio is the raw clip, re-cut by maya-intro/build.py.",
+  "beats": [
+    {
+      "id": "hook",
+      "narration": "I'm going to tell you what interviewers never say out loud."
+    },
+    {
+      "id": "intro",
+      "narration": "Hi, I'm Maya. I'm the one on the other side of the interview table."
+    },
+    {
+      "id": "three",
+      "narration": "What works. What quietly costs you the job. And how to practice until it's easy."
+    },
+    {
+      "id": "cta",
+      "narration": "Stick with me."
+    }
+  ],
+  "post_text": {
+    "instagram": "What interviewers never say out loud. Maya sits on the other side of the table, and she is about to tell you.\n\nFollow for part one. Send this to someone with an interview coming up.\n\nPractise free at prept.fyi\n\n#interviewtips #jobsearch #jobinterview #careeradvice #interviewprep",
+    "tiktok": "What interviewers never say out loud. Follow for part one. #interviewtips #jobsearch #careertok #interviewprep",
+    "linkedin": "Most interview feedback is never said out loud.\n\nYou get \"we went with another candidate\" and nothing about the answer that lost the room.\n\nSo we are starting a short series: what works, what quietly costs you the job, and how to practise until it is easy.\n\nWhat is the one piece of interview feedback you wish someone had told you earlier?\n\nPractise free: prept.fyi"
+  },
+  "speed": 1.1,
+  "cuts": [
+    {
+      "beat": "hook",
+      "from": 133,
+      "to": 192
+    },
+    {
+      "beat": "intro",
+      "from": 40,
+      "to": 115
+    },
+    {
+      "beat": "three",
+      "from": 207,
+      "to": 228
+    },
+    {
+      "beat": "three",
+      "from": 228,
+      "to": 237,
+      "bounce": 5
+    },
+    {
+      "beat": "three",
+      "from": 237,
+      "to": 278
+    },
+    {
+      "beat": "three",
+      "from": 279,
+      "to": 290,
+      "bounce": 3
+    },
+    {
+      "beat": "three",
+      "from": 291,
+      "to": 332
+    },
+    {
+      "beat": "three",
+      "from": 332,
+      "to": 336,
+      "bounce": 7
+    },
+    {
+      "beat": "cta",
+      "from": 355,
+      "to": 408
+    }
+  ]
+}

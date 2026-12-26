@@ -42,4 +42,8 @@ step "Timing model (Whisper, first time downloads it)"
 .venv/bin/python -c "from huggingface_hub import snapshot_download as d; d('mlx-community/whisper-small.en-mlx')" \
   >>/tmp/reelforge-setup.log 2>&1 && pass || fail "see /tmp/reelforge-setup.log"
 
+step "Maya voice model (Chatterbox, first time downloads it)"
+.venv/bin/python -c "from mlx_audio.tts.utils import load_model; load_model('mlx-community/chatterbox-turbo-fp16')" \
+  >>/tmp/reelforge-setup.log 2>&1 && pass || fail "see /tmp/reelforge-setup.log"
+
 print "\nSetup done. Make the reel with: ./make_reel.sh"

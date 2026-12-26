@@ -9,6 +9,7 @@ locally, with free tools.
 | Part | State |
 | --- | --- |
 | **Prototype reel** | **Works.** One command makes a 40-second branded reel. See below. |
+| **Maya flag reels** | **Work.** Five 19-second reels from one Maya clip. See [`prototype/maya-flags/README.md`](prototype/maya-flags/README.md) |
 | The app (queue, review, daily batch of 4) | Not built yet. Planned in `specs/` |
 | AI human presenter | Tested and ruled out for now: it looked too AI-generated (`docs/spike.md`) |
 
@@ -74,6 +75,25 @@ to your phone to watch it the way viewers will.
 This is a prototype for one reel. Making any topic into a reel automatically is what the
 app will do (spec-03 and spec-04).
 
+## Make the Maya flag reels
+
+Short reels that open with Maya's real footage ("Red flag, green flag") and then show the
+Mock room as a drawn video call. After `./setup.sh`, copy the raw clips into
+`prototype/clips/` and run, from `prototype/`:
+
+```
+./maya-flags/make.sh all
+```
+
+How to make new versions is in
+[`prototype/maya-flags/README.md`](prototype/maya-flags/README.md).
+
+With Claude Code, open it in this folder and type `/make-reel` followed by what you want
+(for example `/make-reel a new flag reel from prept-3.mp4 about the debrief`). The skill
+reads the site facts in `content/site.md` and the reel branding in
+`content/brand/guidelines.md`. Each finished video and its captions are filed in `reels/`
+and listed in [`reels/index.md`](reels/index.md).
+
 ## Troubleshooting
 
 | Problem | Fix |
@@ -82,6 +102,7 @@ app will do (spec-03 and spec-04).
 | "Run ./setup.sh first" | Setup hasn't finished. Run `./setup.sh` |
 | Download stops partway | Run the same command again. Downloads resume |
 | Render says fewer than 106 spoken words were found on screen | The text in `scene.html` no longer matches `reel.json`. Make them say the same words |
+| "Missing clip" | Copy the raw Maya clips into `prototype/clips/`. They are not in git |
 | The first run is slow | Models download and warm up once. Later runs are faster |
 
 ## What's next

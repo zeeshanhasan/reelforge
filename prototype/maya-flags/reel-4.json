@@ -1,0 +1,77 @@
+{
+  "slug": "maya-flags-4",
+  "topic": "Red flag, green flag: \"Can I think about that for a second?\" then the Mock room",
+  "scene": "maya-flags/scene.html",
+  "presenter_frames": "out/maya-flags-4/frames",
+  "fps": 24,
+  "tail": 1.6,
+  "note": "Assets come from maya-flags/build.py: part 1 is the raw clip, part 2 is new lines in a clone of the same voice.",
+  "clips": {
+    "maya": "prept-7.mp4",
+    "candidate": "prept-5.mp4"
+  },
+  "vars": {
+    "quote": "Can I think about that for a second?",
+    "flag": "green",
+    "why": [
+      "Silence is fine."
+    ],
+    "ask": "Tell me about a time you failed.",
+    "reply": "Can I take a second to think about that?",
+    "topic": "A time you failed",
+    "note": "The pause helped. The ending trailed off.",
+    "fix": "Finish on what you changed."
+  },
+  "part1": {
+    "intro": [
+      0,
+      70
+    ],
+    "answer": [
+      292,
+      364
+    ],
+    "verdict_at": 13.8
+  },
+  "candidate": {
+    "from": 120,
+    "to": 242
+  },
+  "voiceover": {
+    "model": "mlx-community/chatterbox-turbo-fp16",
+    "ref": {
+      "from": 4.3,
+      "to": 15.0
+    },
+    "lead": 0.3,
+    "gap": 0.22,
+    "lines": [
+      {
+        "id": "mock",
+        "say": "Master your interview practice in the Mock Room."
+      },
+      {
+        "id": "call",
+        "say": "It's a live video and audio call with me, Maya."
+      },
+      {
+        "id": "questions",
+        "say": "Real interview questions, answered out loud."
+      },
+      {
+        "id": "score",
+        "say": "Then you see exactly how you performed."
+      },
+      {
+        "id": "cta",
+        "say": "Try it free, at prept dot F Y I."
+      }
+    ],
+    "takes": "out/maya-flags"
+  },
+  "post_text": {
+    "instagram": "\"Can I think about that for a second?\" Green flag. Silence is fine. A rushed answer is not.\n\nFind out how your answers land before the real interview: a live video and audio call with Maya in the Mock room, then a score on how you did.\n\nSend this to someone with an interview coming up.\n\nTry it free at prept.fyi\n\n#interviewtips #jobinterview #jobsearch #interviewprep #careeradvice",
+    "tiktok": "\"Can I think about that for a second?\" Green flag. Practise your answer on a live call with Maya. #interviewtips #jobinterview #careertok #interviewprep",
+    "linkedin": "\"Can I think about that for a second?\"\n\nGreen flag. Silence is fine. A rushed answer is not.\n\nYou only find out how an answer lands by saying it out loud to someone who asks follow-up questions.\n\nThat is what the Mock room in Prept is: a live video and audio call with Maya, real interview questions, and a score on how you performed.\n\nWhich interview answer do you wish you could take back?\n\nTry it free: prept.fyi"
+  }
+}

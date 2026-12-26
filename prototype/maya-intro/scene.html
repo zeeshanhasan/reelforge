@@ -1,0 +1,191 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Fraunces"; src: url(../../content/brand/fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Plex"; src: url(../../content/brand/fonts/plex-sans-400.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url(../../content/brand/fonts/plex-sans-500.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Plex"; src: url(../../content/brand/fonts/plex-sans-600.woff2) format("woff2"); font-weight: 600; }
+
+/* Prept reel brand (same palette as the other prototype scenes) */
+:root {
+  --green: #094B3E; --logo: #0D5E4C; --mint: #C2DED7; --pill-pink: #F5B6A7; --highlight: #F5DEA8;
+  /* safe area: clear of the platforms' own buttons and caption text */
+  --left: 72px; --right: 150px; --text-top: 1036px; --text-bottom: 1500px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+body { font-family: "Plex", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+.serif { font-family: "Fraunces"; font-weight: 600; letter-spacing: -1.5px; line-height: 1.04; }
+
+#pres { position: absolute; inset: 0; overflow: hidden; }
+#frame { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+#shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.28) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 46%, rgba(0,0,0,.62) 70%, rgba(0,0,0,.78) 100%); }
+
+#logo { position: absolute; top: 260px; left: var(--left); display: flex; align-items: center; gap: 16px; }
+#logo .mark { width: 60px; height: 60px; border-radius: 14px; background: #fff; color: var(--green); font-family: "Fraunces"; font-weight: 500; font-size: 40px; display: grid; place-items: center; }
+#logo .word { font-family: "Fraunces"; font-size: 44px; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
+
+.block { position: absolute; left: var(--left); right: var(--right); display: none; }
+.pill { display: inline-block; font-weight: 600; border-radius: 999px; }
+.w { display: inline-block; border-radius: 12px; padding: 0 8px; margin: 0 -8px; }
+
+/* hook: readable with the sound off from the first frame */
+#hook { top: 960px; }
+#hook .pill { background: var(--pill-pink); color: var(--green); font-size: 38px; padding: 12px 30px; margin-bottom: 26px; }
+#hook .lead { font-weight: 600; font-size: 50px; margin-bottom: 10px; text-shadow: 0 3px 16px rgba(0,0,0,.55); }
+#hook .title { font-size: 112px; text-shadow: 0 4px 24px rgba(0,0,0,.5); }
+#hook .w.lit { background: var(--highlight); color: var(--green); text-shadow: none; }
+
+/* intro: name tag and word captions */
+#intro { top: 1170px; text-align: center; left: var(--left); right: var(--left); }
+#tag { display: inline-flex; align-items: center; gap: 18px; background: #fff; color: var(--green); border-radius: 999px; padding: 12px 34px 12px 14px; box-shadow: 0 12px 40px rgba(0,0,0,.3); }
+#tag .dot { width: 60px; height: 60px; border-radius: 50%; background: var(--logo); color: #fff; font-family: "Fraunces"; font-size: 38px; display: grid; place-items: center; }
+#tag .name { font-family: "Fraunces"; font-weight: 600; font-size: 46px; }
+#tag .role { font-weight: 500; font-size: 34px; opacity: .8; }
+#cap { margin-top: 44px; font-weight: 600; font-size: 80px; line-height: 1.18; text-shadow: 0 3px 18px rgba(0,0,0,.6); min-height: 190px; }
+#cap .cw { border-radius: 12px; padding: 0 8px; margin: 0 -4px; }
+#cap .cw.cur { background: var(--highlight); color: var(--green); text-shadow: none; }
+
+/* the three promises, stacking up */
+#three { top: var(--text-top); }
+.item { display: flex; align-items: center; gap: 26px; background: rgba(9,75,62,.94); border-radius: 32px; padding: 22px 30px; margin-bottom: 16px; box-shadow: 0 14px 40px rgba(0,0,0,.3); }
+.item .n { flex: none; width: 76px; height: 76px; border-radius: 50%; background: var(--mint); color: var(--green); font-family: "Fraunces"; font-weight: 600; font-size: 46px; display: grid; place-items: center; }
+.item.now .n { background: var(--highlight); }
+.item .t { font-family: "Fraunces"; font-weight: 600; font-size: 44px; letter-spacing: -.6px; line-height: 1.08; white-space: nowrap; }
+.item .d { font-weight: 500; font-size: 33px; color: var(--mint); margin-top: 8px; line-height: 1.2; }
+
+/* end card */
+#cta { top: 1070px; }
+#cta .big { font-size: 150px; text-shadow: 0 4px 24px rgba(0,0,0,.5); margin-bottom: 28px; }
+#cta .band { background: var(--green); border-radius: 36px; padding: 34px 40px; box-shadow: 0 14px 40px rgba(0,0,0,.3); }
+#cta .l { font-weight: 600; font-size: 48px; line-height: 1.22; }
+#cta .pill { margin-top: 24px; background: var(--pill-pink); color: var(--green); font-size: 46px; padding: 14px 38px; }
+</style>
+</head>
+<body>
+  <div id="pres"><img id="frame"><div id="shade"></div></div>
+  <div id="logo"><div class="mark">P</div><div class="word">Prept</div></div>
+
+  <div class="block" id="hook">
+    <div class="pill">Interview coming up?</div>
+    <div class="lead"><span data-say>I'm going to tell you</span></div>
+    <div class="title serif"><span data-say>what interviewers</span><br><span data-say data-keep>never say</span><br><span data-say data-keep>out loud.</span></div>
+  </div>
+
+  <div class="block" id="intro">
+    <div id="tag"><div class="dot">M</div><div class="name">Maya</div><div class="role">AI interviewer · Prept</div></div>
+    <div id="cap"></div>
+  </div>
+
+  <div class="block" id="three">
+    <div class="item" data-at="What"><div class="n">1</div><div><div class="t">What works.</div><div class="d">Lead with what you did.</div></div></div>
+    <div class="item" data-at="quietly"><div class="n">2</div><div><div class="t">What quietly costs you the job.</div><div class="d">All problem, no result.</div></div></div>
+    <div class="item" data-at="how"><div class="n">3</div><div><div class="t">How to practise until it’s easy.</div><div class="d">Out loud, scored out of 10.</div></div></div>
+  </div>
+
+  <div class="block" id="cta">
+    <div class="big serif">Stick<br>with me.</div>
+    <div class="band">
+      <div class="l">Follow for part one.</div>
+      <div class="pill">Practise free · prept.fyi</div>
+    </div>
+  </div>
+
+<script>
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+let W, B, FR, FPS, sayWords = [], chunks = [], items = [];
+const beat = id => B.find(b => b.id === id);
+const inBeat = (w, b) => w.start >= b.start - 0.05 && w.start < b.end - 0.02;
+const $ = id => document.getElementById(id);
+
+function init(data) {
+  W = data.words; B = data.beats; FR = data.frames; FPS = data.fps;
+  // hook: every on-screen word tied to its spoken word
+  let k = 0, bound = 0;
+  for (const el of document.querySelectorAll("#hook [data-say]")) {
+    const toks = el.textContent.trim().split(/\s+/); el.textContent = "";
+    toks.forEach((tok, i) => {
+      const s = document.createElement("span"); s.className = "w"; s.textContent = tok;
+      el.append(s); if (i < toks.length - 1) el.append(" ");
+      const j = W.findIndex((w, x) => x >= k && norm(w.w) === norm(tok));
+      if (j >= 0) { k = j + 1; bound++; sayWords.push({ s, w: W[j], keep: el.hasAttribute("data-keep") }); }
+    });
+  }
+  // intro: captions in chunks of up to 3 words, split at punctuation
+  let cur = [];
+  W.forEach((w, x) => {
+    if (!inBeat(w, beat("intro"))) return;
+    cur.push(x);
+    if (cur.length === 3 || /[.,?!]$/.test(w.w)) chunks.push(cur), cur = [];
+  });
+  if (cur.length) chunks.push(cur);
+  // three: each row arrives on its spoken word
+  const b3 = beat("three"); let from = W.findIndex(w => inBeat(w, b3));
+  for (const el of document.querySelectorAll("#three .item")) {
+    const j = W.findIndex((w, x) => x >= from && norm(w.w) === norm(el.dataset.at));
+    items.push({ el, at: j >= 0 ? W[j].start : b3.start }); if (j >= 0) { from = j + 1; bound++; }
+  }
+  // "And how to practise": the row comes in on "And"
+  const and = W.findIndex(w => inBeat(w, b3) && norm(w.w) === "and"); if (and >= 0) items[2].at = W[and].start;
+  return { words: W.length, bound, chunks: chunks.length, items: items.map(i => i.at) };
+}
+
+function show(el, o, dy) {
+  el.style.display = o > 0 ? "block" : "none"; el.style.opacity = o;
+  if (dy !== undefined) el.style.transform = `translateY(${dy}px)`;
+}
+
+async function seek(t) {
+  const n = clamp(Math.round(t * FPS) + 1, 1, FR.count);
+  const img = $("frame"), src = `${FR.url}/f_${String(n).padStart(5, "0")}.jpg`;
+  if (img.getAttribute("src") !== src) { img.setAttribute("src", src); await img.decode().catch(() => {}); }
+
+  const b = B.find(b => t < b.end) || B[B.length - 1], lt = t - b.start, p = lt / (b.end - b.start);
+  // camera: a slow push on every shot, and a punch-in on each of the three promises
+  let z = 1 + 0.05 * p, oy = 32;
+  if (b.id === "three") {
+    z = 1; oy = 42;
+    items.forEach((it, i) => { if (i) z += 0.055 * easeOut(clamp((t - it.at) / 0.18, 0, 1)); });
+    z += 0.012 * p;
+  }
+  img.style.transformOrigin = `50% ${oy}%`; img.style.transform = `scale(${z})`;
+
+  // hook
+  show($("hook"), b.id === "hook" ? 1 : 0);
+  for (const { s, w, keep } of sayWords) {
+    const on = t >= w.start - 0.04 && (keep || t < w.end + 0.1);
+    s.classList.toggle("lit", on);
+  }
+
+  // intro
+  const bi = beat("intro");
+  show($("intro"), b.id === "intro" ? 1 : 0);
+  const maya = W.find(w => inBeat(w, bi) && norm(w.w) === "maya");
+  const tq = easeOut(clamp((t - (maya ? maya.start - 0.1 : bi.start)) / 0.3, 0, 1));
+  $("tag").style.opacity = tq; $("tag").style.transform = `translateY(${(1 - tq) * 30}px)`;
+  const now = chunks.find((c, i) => t >= W[c[0]].start - 0.06 && (!chunks[i + 1] || t < W[chunks[i + 1][0]].start - 0.06));
+  $("cap").innerHTML = now && b.id === "intro"
+    ? now.map(x => `<span class="cw${t >= W[x].start - 0.04 && t < W[x].end + 0.1 ? " cur" : ""}">${W[x].w}</span>`).join(" ") : "";
+
+  // three
+  show($("three"), b.id === "three" ? 1 : 0);
+  const live = items.filter(it => t >= it.at - 0.08).length - 1;
+  items.forEach((it, i) => {
+    const q = easeOut(clamp((t - (it.at - 0.08)) / 0.28, 0, 1));
+    it.el.style.opacity = q; it.el.style.transform = `translateY(${(1 - q) * 46}px) scale(${0.96 + 0.04 * q})`;
+    it.el.classList.toggle("now", i === live);
+  });
+
+  // end card
+  const q = easeOut(clamp(lt / 0.3, 0, 1));
+  show($("cta"), b.id === "cta" ? q : 0, b.id === "cta" ? (1 - q) * 30 : 0);
+  const band = document.querySelector("#cta .band"), bq = easeOut(clamp((lt - 0.7) / 0.35, 0, 1));
+  band.style.opacity = bq; band.style.transform = `translateY(${(1 - bq) * 36}px)`;
+}
+</script>
+</body>
+</html>
