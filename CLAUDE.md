@@ -43,9 +43,17 @@ Update this section when the commands exist.
 
 - Python 3.11, managed with `uv`. FastAPI with server-rendered pages and HTMX.
 - SQLite for local state. One in-process worker renders one reel at a time.
-- ffmpeg assembles video, with captions as styled ASS subtitles.
-- Local AI: Ollama (script), mlx-audio with Kokoro (voice), mlx-whisper (word timings),
-  lip-sync model chosen by the spike (AI human), Playwright (demo capture).
+- Scenes are HTML rendered frame by frame in headless Chromium (Playwright); ffmpeg encodes
+  and adds audio. Captions are drawn in the scene (D-014), not as ffmpeg subtitles.
+- Local AI: mlx-audio with Kokoro (voice), mlx-whisper (word timings), Playwright (render and
+  demo capture). Script engine: Claude or a local model, still open (see tracker).
+- v1 is faceless and product-demo reels. No photoreal AI human (D-013).
+- Working prototype of one reel: `prototype/` (`./setup.sh`, then `./make_reel.sh`).
+- Maya flag reels (real Maya clip, then a drawn Mock room call): `prototype/maya-flags/`.
+  Read its `README.md` before making or changing one. No generated or lip-synced video of Maya.
+- To make a reel, use the `make-reel` skill (`.claude/skills/make-reel/`). Site facts are in
+  `content/site.md`, reel branding in `content/brand/guidelines.md`, finished reels and
+  their captions in `reels/` (listed in `reels/index.md`).
 - **Never** use Remotion (licence does not cover 4 users) or Docker (models need the GPU).
 - No paid service on the default path. Paid options sit behind an adapter, off by default.
 
@@ -56,8 +64,10 @@ Update this section when the commands exist.
 - Long jobs must survive a closed lid: an interrupted job restarts cleanly on next launch,
   and a retry resumes from the failed step using assets already made.
 - Generated media lives on disk; the database stores paths only.
-- Shared through git: code, `assets/character/`, `content/`, templates, `flows/`.
-  Local only (git-ignored): the SQLite file, generated audio and video, `exports/`, `.env`.
+- Shared through git: code, `assets/character/`, `content/`, templates, `flows/`, and
+  finished reels in `reels/` (D-015).
+  Local only (git-ignored): the SQLite file, working audio and video, raw clips, `exports/`,
+  `.env`.
 - Secrets (Prept demo account, optional API keys, household id, PIN) live in `.env` only.
   Never commit them. Keep `.env.example` current.
 - Tests cover at least: the script validator, job state changes, retry-from-failed-step.

@@ -1,0 +1,292 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Fraunces"; src: url(../../content/brand/fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Plex"; src: url(../../content/brand/fonts/plex-sans-400.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url(../../content/brand/fonts/plex-sans-500.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Plex"; src: url(../../content/brand/fonts/plex-sans-600.woff2) format("woff2"); font-weight: 600; }
+
+/* Prept brand, sampled from the social posts and prept.fyi */
+:root {
+  --ground: #F5EFEA; --card: #FFFFFF; --green: #094B3E; --logo: #0D5E4C; --red: #C7462F;
+  --ink: #2B2D27; --ink-2: #464740; --ink-3: #8A8B84; --blush: #F9E3DD; --mint: #C2DED7;
+  --mint-soft: #E6F2EE; --pill-pink: #F5B6A7; --butter: #F3E5AF; --highlight: #F5DEA8;
+  --line: #E4DED7; --pad: 72px; --safe-right: 120px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+body { font-family: "Plex", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.serif { font-family: "Fraunces"; font-weight: 600; letter-spacing: -1.5px; line-height: 1.04; }
+
+/* panels layer (under the presenter) */
+.topbar { position: absolute; top: 150px; left: var(--pad); right: var(--pad); display: flex; align-items: center; justify-content: space-between; }
+.logo { display: flex; align-items: center; gap: 22px; }
+.logo .mark { width: 84px; height: 84px; border-radius: 18px; background: var(--logo); color: #fff; font-family: "Fraunces"; font-weight: 500; font-size: 56px; display: grid; place-items: center; }
+.logo .word { font-family: "Fraunces"; font-size: 60px; color: var(--green); letter-spacing: -0.5px; }
+.panel { position: absolute; left: var(--pad); right: var(--pad); top: 300px; height: 940px; display: none; }
+.panel .title { font-size: 104px; color: var(--green); margin-bottom: 44px; }
+.panel .title .red, .red { color: var(--red); }
+.card { background: var(--card); border-radius: 40px; padding: 48px 50px; box-shadow: 0 2px 0 rgba(9,75,62,.04), 0 24px 60px rgba(9,75,62,.08); }
+.cardhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 36px; }
+.label { font-weight: 600; font-size: 26px; letter-spacing: 4px; text-transform: uppercase; color: var(--green); }
+.sample { font-size: 22px; font-weight: 500; color: var(--ink-3); border: 2px solid var(--line); border-radius: 999px; padding: 6px 18px; }
+#turn .title { font-size: 128px; margin-top: 120px; }
+#debrief .title { font-size: 92px; margin-bottom: 34px; }
+#debrief .card { padding: 40px 46px; }
+
+/* resume check */
+.rings { display: flex; gap: 60px; margin-bottom: 40px; }
+.ring { text-align: center; }
+.ring svg { width: 230px; height: 230px; }
+.ring .val { font-family: "Fraunces"; font-weight: 600; font-size: 76px; }
+.ring .cap { font-size: 30px; color: var(--ink-2); margin-top: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 18px; }
+.chip { font-weight: 600; font-size: 32px; padding: 14px 26px; border-radius: 999px; }
+.chip.bad { background: var(--blush); color: var(--red); }
+.chip.mid { background: var(--butter); color: #6B5A1E; }
+.chip.ok { background: var(--mint-soft); color: var(--green); }
+
+/* mock room */
+.q { font-family: "Fraunces"; font-weight: 500; font-size: 52px; line-height: 1.15; color: var(--ink); margin-bottom: 40px; }
+.scorerow { display: flex; align-items: center; gap: 44px; }
+.score { width: 250px; height: 250px; position: relative; flex: none; }
+.score svg { position: absolute; inset: 0; }
+.score .num { position: absolute; inset: 0; display: grid; place-items: center; font-family: "Fraunces"; font-weight: 600; font-size: 104px; color: var(--green); }
+.score .num small { font-size: 44px; color: var(--ink-3); }
+.fix .k { font-size: 30px; color: var(--ink-2); margin-bottom: 12px; }
+.fix .v { font-size: 46px; font-weight: 600; color: var(--green); line-height: 1.2; }
+.fix .v span { background: var(--highlight); border-radius: 8px; padding: 0 6px; }
+
+/* debrief */
+.wave { display: flex; align-items: center; gap: 8px; height: 80px; margin-bottom: 22px; }
+.wave i { display: block; width: 14px; border-radius: 7px; background: var(--logo); }
+.rows { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+.row { display: flex; align-items: center; gap: 26px; }
+.row .n { width: 220px; font-size: 32px; font-weight: 600; color: var(--green); }
+.row .bar { flex: 1; height: 22px; border-radius: 11px; background: var(--mint-soft); overflow: hidden; }
+.row .bar b { display: block; height: 100%; border-radius: 11px; background: var(--logo); }
+.row .bar b.weak { background: var(--red); }
+.moment { background: var(--ground); border-radius: 28px; padding: 24px 30px; }
+.moment .k { font-size: 26px; font-weight: 600; letter-spacing: 3px; color: var(--red); text-transform: uppercase; margin-bottom: 14px; }
+.moment .was { font-size: 38px; color: var(--ink-3); text-decoration: line-through; margin-bottom: 14px; }
+.moment .now { font-size: 40px; font-weight: 600; color: var(--green); }
+
+/* presenter */
+#pres { position: absolute; overflow: hidden; background: #000; z-index: 5; }
+#pres img { position: absolute; display: block; }
+#shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 52%, rgba(0,0,0,.55) 78%, rgba(0,0,0,.7) 100%); }
+#ring { position: absolute; z-index: 6; border-radius: 50%; box-shadow: 0 0 0 8px #fff, 0 0 0 14px var(--logo), 0 24px 60px rgba(9,75,62,.25); pointer-events: none; }
+
+/* overlays on the full-screen presenter */
+#logoOver { position: absolute; z-index: 7; top: 150px; left: var(--pad); display: flex; align-items: center; gap: 22px; }
+#logoOver .mark { width: 84px; height: 84px; border-radius: 18px; background: #fff; color: var(--green); font-family: "Fraunces"; font-weight: 500; font-size: 56px; display: grid; place-items: center; }
+#logoOver .word { font-family: "Fraunces"; font-size: 60px; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+#capFull { position: absolute; z-index: 7; left: var(--pad); right: var(--safe-right); top: 1160px; text-align: center; font-weight: 600; font-size: 78px; line-height: 1.2; color: #fff; text-shadow: 0 3px 18px rgba(0,0,0,.55); }
+#capSide { position: absolute; z-index: 7; left: 500px; right: var(--safe-right); top: 1330px; font-weight: 600; font-size: 50px; line-height: 1.25; color: var(--green); }
+.cw { border-radius: 10px; padding: 0 6px; margin: 0 -6px; }
+#capFull .cw.cur { background: var(--highlight); color: var(--green); text-shadow: none; }
+#capSide .cw.cur { background: var(--highlight); }
+
+/* end card over the presenter */
+#end { position: absolute; z-index: 7; left: var(--pad); right: var(--safe-right); top: 1000px; display: none; }
+#end .big { font-size: 150px; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,.45); margin-bottom: 30px; }
+#end .band { background: var(--green); border-radius: 40px; padding: 44px 48px; }
+#end .band .l { color: #fff; font-weight: 600; font-size: 50px; line-height: 1.25; }
+#end .pill { display: inline-block; margin-top: 30px; background: var(--pill-pink); color: var(--green); font-weight: 600; font-size: 54px; padding: 18px 46px; border-radius: 999px; }
+
+.w { border-radius: 10px; padding: 0 4px; margin: 0 -4px; display: inline-block; }
+</style>
+</head>
+<body>
+  <div class="topbar"><div class="logo"><div class="mark">P</div><div class="word">Prept</div></div></div>
+
+  <div class="panel" id="turn">
+    <div class="title serif pop"><span data-bind>So stop guessing.</span><br><span class="red" data-bind>Find out where the gap is.</span></div>
+  </div>
+
+  <div class="panel" id="resume">
+    <div class="title serif pop"><span data-bind>Is it your</span> <span class="red" data-bind>resume?</span></div>
+    <div class="card" data-enter="0.25">
+      <div class="cardhead"><div class="label">ATS resume check</div><div class="sample">Sample report</div></div>
+      <div class="rings">
+        <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#E6F2EE" stroke-width="9"/><circle class="arc" data-to="1" cx="50" cy="50" r="42" fill="none" stroke="#0D5E4C" stroke-width="9" stroke-linecap="round" transform="rotate(-90 50 50)"/><text x="50" y="62" text-anchor="middle" font-family="Fraunces" font-weight="600" font-size="30" fill="#094B3E" class="count" data-to="100" data-suffix=""></text></svg><div class="cap">Software can read it</div></div>
+        <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#F9E3DD" stroke-width="9"/><circle class="arc" data-to="0.31" cx="50" cy="50" r="42" fill="none" stroke="#C7462F" stroke-width="9" stroke-linecap="round" transform="rotate(-90 50 50)"/><text x="50" y="62" text-anchor="middle" font-family="Fraunces" font-weight="600" font-size="30" fill="#C7462F" class="count" data-to="31" data-suffix="%"></text></svg><div class="cap">Matches this job</div></div>
+      </div>
+      <div class="chips">
+        <div class="chip bad" data-enter="1.4">6 must-haves missing</div>
+        <div class="chip mid" data-enter="1.8">5 writing fixes</div>
+        <div class="chip ok" data-enter="2.2">6 of 6 ATS checks passed</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="answers">
+    <div class="title serif pop"><span data-bind>Is it your</span> <span class="red" data-bind>answers?</span></div>
+    <div class="card" data-enter="0.25">
+      <div class="cardhead"><div class="label">Mock room</div><div class="sample">Sample</div></div>
+      <div class="q">“Tell me about a time you disagreed with your manager.”</div>
+      <div class="scorerow">
+        <div class="score">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#E6F2EE" stroke-width="8"/><circle class="arc" data-to="0.7" data-at="1.2" cx="50" cy="50" r="44" fill="none" stroke="#0D5E4C" stroke-width="8" stroke-linecap="round" transform="rotate(-90 50 50)"/></svg>
+          <div class="num"><span><span class="count" data-to="7" data-at="1.2"></span><small>/10</small></span></div>
+        </div>
+        <div class="fix" data-enter="2.4"><div class="k">One change that would raise it</div><div class="v"><span>Lead with the result.</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="debrief">
+    <div class="title serif pop"><span data-bind>Already had the</span> <span class="red" data-bind>interview?</span></div>
+    <div class="card" data-enter="0.25">
+      <div class="cardhead"><div class="label">Debrief · Round 2</div><div class="sample">Sample</div></div>
+      <div class="wave" id="wave"></div>
+      <div class="rows">
+        <div class="row"><div class="n">Structure</div><div class="bar"><b class="grow" data-to="0.82" data-at="0.9"></b></div></div>
+        <div class="row"><div class="n">Evidence</div><div class="bar"><b class="grow weak" data-to="0.34" data-at="1.1"></b></div></div>
+        <div class="row"><div class="n">Trade-off</div><div class="bar"><b class="grow" data-to="0.66" data-at="1.3"></b></div></div>
+      </div>
+      <div class="moment" data-enter="2.0">
+        <div class="k">The moment it slipped · 14:32</div>
+        <div class="was">“We kind of just decided to go with it.”</div>
+        <div class="now">Say instead: “We chose B. Testing needed four weeks.”</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pres"><img id="frame"><div id="shade"></div></div>
+  <div id="ring"></div>
+  <div id="logoOver"><div class="mark">P</div><div class="word">Prept</div></div>
+  <div id="capFull"></div>
+  <div id="capSide"></div>
+  <div id="end">
+    <div class="big serif pop" data-beat="cta"><span data-bind>Fight back,</span></div>
+    <div class="band" data-enter-beat="cta">
+      <div class="l" data-bind>Don't let a machine decide your future.</div>
+      <div class="pill" data-enter-word="prept">prept.fyi</div>
+    </div>
+  </div>
+
+<script>
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+let W, B, FR, FPS, END, bound = new Set(), spans = [], chunks = [];
+const beat = id => B.find(b => b.id === id);
+const CAPTION_BEATS = ["hook", "silence", "resume", "answers", "debrief"];
+
+// presenter geometry: full screen, and a circle bottom-left with the face centred
+const FULL = { x: 0, y: 0, w: 1080, h: 1920, r: 0, ix: 0, iy: 0, iw: 1080, ih: 1920 };
+const D = 380, CX = 60, CY = 1290, IW = 520, IH = IW * 16 / 9;
+const CIRC = { x: CX, y: CY, w: D, h: D, r: D / 2, ix: D / 2 - 0.51 * IW, iy: D / 2 - 0.47 * IH, iw: IW, ih: IH };
+const mix = (a, b, p) => Object.fromEntries(Object.keys(a).map(k => [k, a[k] + (b[k] - a[k]) * p]));
+
+function bindIn(root, b) {
+  const first = W.findIndex(w => w.start >= b.start - 0.05);
+  for (const el of root.querySelectorAll("[data-bind]")) {
+    const toks = el.textContent.trim().split(/\s+/); el.textContent = "";
+    let cursor = first;
+    toks.forEach((tok, i) => {
+      const s = document.createElement("span"); s.className = "w"; s.textContent = tok;
+      el.append(s); if (i < toks.length - 1) el.append(" ");
+      const from = i === 0 ? first : cursor, span = i === 0 ? 40 : 4;
+      for (let k = from; k < Math.min(from + span, W.length); k++) {
+        if (W[k].start > b.end + 0.2) break;
+        if (i === 0 && bound.has(k)) continue;
+        if (norm(W[k].w) === norm(tok)) { s.dataset.wi = k; bound.add(k); cursor = k + 1; break; }
+      }
+      spans.push(s);
+    });
+  }
+}
+
+function init(data) {
+  W = data.words; B = data.beats; END = data.end; FR = data.frames; FPS = data.fps;
+  for (const p of document.querySelectorAll(".panel")) bindIn(p, beat(p.id));
+  bindIn(document.getElementById("end"), beat("cta"));
+  // captions: words not shown on screen, in chunks of up to 3, split at punctuation
+  let cur = [];
+  W.forEach((w, k) => {
+    const b = B.find(b => w.start >= b.start - 0.05 && w.start <= b.end + 0.1);
+    if (bound.has(k) || !b || !CAPTION_BEATS.includes(b.id)) { if (cur.length) chunks.push(cur), cur = []; return; }
+    cur.push(k);
+    if (cur.length === 3 || /[.,?!]$/.test(w.w)) chunks.push(cur), cur = [];
+  });
+  if (cur.length) chunks.push(cur);
+  const wave = document.getElementById("wave");
+  for (let i = 0; i < 52; i++) wave.append(document.createElement("i"));
+  return { words: W.length, bound: bound.size, chunks: chunks.length };
+}
+
+async function seek(t) {
+  const sTurn = beat("turn").start - 0.25, sCta = beat("cta").start - 0.3;
+  // presenter: full -> circle at "turn", circle -> full at "cta"
+  const pIn = ease(clamp((t - sTurn) / 0.7, 0, 1)), pOut = ease(clamp((t - sCta) / 0.7, 0, 1));
+  const p = pIn * (1 - pOut);
+  const g = mix(FULL, CIRC, p);
+  const pres = document.getElementById("pres"), img = document.getElementById("frame"), ring = document.getElementById("ring");
+  Object.assign(pres.style, { left: g.x + "px", top: g.y + "px", width: g.w + "px", height: g.h + "px", borderRadius: g.r + "px" });
+  Object.assign(img.style, { left: g.ix + "px", top: g.iy + "px", width: g.iw + "px", height: g.ih + "px" });
+  Object.assign(ring.style, { left: g.x + "px", top: g.y + "px", width: g.w + "px", height: g.h + "px", opacity: clamp((p - 0.85) / 0.15, 0, 1) });
+  document.getElementById("shade").style.opacity = 1 - p;
+  document.getElementById("logoOver").style.opacity = 1 - p;
+  const n = Math.min(Math.round(t * FPS) + 1, FR.count);
+  const src = `${FR.url}/f_${String(n).padStart(5, "0")}.jpg`;
+  if (img.getAttribute("src") !== src) { img.setAttribute("src", src); await img.decode().catch(() => {}); }
+
+  // panels: one per beat, fade between
+  const ids = ["turn", "resume", "answers", "debrief"];
+  ids.forEach((id, i) => {
+    const el = document.getElementById(id), b = beat(id), nx = ids[i + 1] ? beat(ids[i + 1]).start : beat("cta").start - 0.1;
+    const fin = easeOut(clamp((t - (b.start - 0.25)) / 0.3, 0, 1)), fout = 1 - clamp((t - (nx - 0.4)) / 0.25, 0, 1);
+    const o = Math.min(fin, fout);
+    el.style.display = o > 0 ? "block" : "none"; el.style.opacity = o;
+    const lt = t - b.start;
+    for (const c of el.querySelectorAll("[data-enter]")) {
+      const q = easeOut(clamp((lt - +c.dataset.enter) / 0.4, 0, 1));
+      c.style.opacity = q; c.style.transform = `translateY(${(1 - q) * 40}px)`;
+    }
+    for (const a of el.querySelectorAll(".arc")) {
+      const q = easeOut(clamp((lt - (+a.dataset.at || 0.6)) / 1.0, 0, 1)), C = 2 * Math.PI * +a.getAttribute("r");
+      a.setAttribute("stroke-dasharray", `${C * a.dataset.to * q} ${C}`);
+    }
+    for (const c of el.querySelectorAll(".count")) {
+      const q = easeOut(clamp((lt - (+c.dataset.at || 0.6)) / 1.0, 0, 1));
+      c.textContent = Math.round(+c.dataset.to * q) + (c.dataset.suffix || "");
+    }
+    for (const gbar of el.querySelectorAll(".grow")) {
+      const q = easeOut(clamp((lt - +gbar.dataset.at) / 0.8, 0, 1)); gbar.style.width = (gbar.dataset.to * q * 100) + "%";
+    }
+  });
+  // waveform motion
+  [...document.querySelectorAll("#wave i")].forEach((bar, i) => {
+    const h = 14 + 62 * Math.abs(Math.sin(i * 0.9 + t * 7) * Math.sin(i * 0.37 + t * 2.3));
+    bar.style.height = h + "px";
+  });
+
+  // end card
+  const cta = beat("cta"), end = document.getElementById("end");
+  const eo = easeOut(clamp((t - (cta.start + 0.2)) / 0.4, 0, 1));
+  end.style.display = eo > 0 ? "block" : "none"; end.style.opacity = eo;
+  const pill = end.querySelector(".pill"), pk = W.findIndex(w => w.start >= cta.start && norm(w.w) === "prept");
+  const pq = easeOut(clamp((t - (W[pk] ? W[pk].start - 0.1 : END)) / 0.35, 0, 1));
+  pill.style.opacity = pq; pill.style.transform = `scale(${0.85 + 0.15 * pq})`;
+
+  // bound words: pop in titles, highlight current
+  for (const s of spans) {
+    const k = s.dataset.wi; if (k === undefined) continue;
+    const w = W[k], q = easeOut(clamp((t - (w.start - 0.06)) / 0.22, 0, 1));
+    s.style.opacity = q; s.style.transform = `translateY(${(1 - q) * 24}px)`;
+  }
+
+  // captions: full-screen style or beside the circle
+  const now = chunks.find((c, i) => t >= W[c[0]].start - 0.05 && t < (chunks[i + 1] ? Math.min(W[chunks[i + 1][0]].start - 0.05, W[c[c.length - 1]].end + 0.6) : W[c[c.length - 1]].end + 0.6));
+  const capF = document.getElementById("capFull"), capS = document.getElementById("capSide");
+  const html = now ? now.map(k => `<span class="cw${t >= W[k].start - 0.04 && t < W[k].end + 0.12 ? " cur" : ""}">${W[k].w}</span>`).join(" ") : "";
+  capF.innerHTML = p < 0.5 ? html : ""; capS.innerHTML = p >= 0.5 ? html : "";
+}
+</script>
+</body>
+</html>

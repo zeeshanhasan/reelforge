@@ -31,3 +31,10 @@ exports/
 *.sqlite3
 *.db
 spike/output/
+
+# Spike environments and downloaded repos
+spike/envs/
+spike/vendor/
+
+# Raw presenter clips (large; shared outside git)
+prototype/clips/

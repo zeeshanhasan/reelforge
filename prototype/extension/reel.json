@@ -1,0 +1,19 @@
+{
+  "slug": "extension-job-hunt",
+  "topic": "Your job hunt vs. Prept for Chrome",
+  "voice": "af_heart",
+  "speed": 1.08,
+  "scene": "extension/scene.html",
+  "beats": [
+    { "id": "hook", "narration": "This is your job hunt right now." },
+    { "id": "mess", "narration": "Seven versions of your resume in a folder. A spreadsheet you forgot to update. And the same form, typed out again and again." },
+    { "id": "switch", "narration": "Now, the same job, with Prept for Chrome." },
+    { "id": "fit", "narration": "One click saves it, and shows how you fit." },
+    { "id": "tailor", "narration": "Prept writes a resume for this job, only from facts you confirmed." },
+    { "id": "fill", "narration": "It fills the form. You check it, and press submit." },
+    { "id": "applied", "narration": "It's marked applied, and tracked for you." },
+    { "id": "twice", "narration": "It even stops you applying twice." },
+    { "id": "cta", "narration": "No folder. No spreadsheet. Prept for Chrome. Free to start, at prept dot f y i." }
+  ],
+  "post_text": "Seven resume versions, a spreadsheet you never update, and the same form typed out again and again. Prept for Chrome saves the job, checks your fit, tailors your resume and fills the form. You press Submit. Free to start: prept.fyi/extension"
+}

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Fraunces"; src: url(../../content/brand/fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Plex"; src: url(../../content/brand/fonts/plex-sans-400.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url(../../content/brand/fonts/plex-sans-500.woff2) format("woff2"); font-weight: 500; }
+@font-face { font-family: "Plex"; src: url(../../content/brand/fonts/plex-sans-600.woff2) format("woff2"); font-weight: 600; }
+/* Prept brand, sampled from the social posts */
+:root { --ground:#F5EFEA; --green:#094B3E; --logo:#0D5E4C; --red:#C7462F; --ink:#2B2D27; --ink-2:#464740; --ink-3:#8A8B84;
+  --blush:#F9E3DD; --mint:#C2DED7; --mint-soft:#E6F2EE; --pill-pink:#F5B6A7; --butter:#F3E5AF; --highlight:#F5DEA8; --pad:64px; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { width:1080px; height:1920px; overflow:hidden; background:var(--ground); }
+body { font-family:"Plex",sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; }
+.abs { position:absolute; }
+.serif { font-family:"Fraunces"; font-weight:600; letter-spacing:-1.5px; line-height:1.04; }
+.scene { position:absolute; inset:0; display:none; }
+
+/* top bar */
+#top { top:176px; left:var(--pad); right:var(--pad); display:flex; align-items:center; justify-content:space-between; z-index:5; }
+.logo { display:flex; align-items:center; gap:20px; }
+.logo .mark { width:76px; height:76px; border-radius:17px; background:var(--logo); color:#fff; font-family:"Fraunces"; font-weight:500; font-size:50px; display:grid; place-items:center; }
+.logo .word { font-family:"Fraunces"; font-size:54px; color:var(--green); letter-spacing:-.5px; }
+.tag { font-weight:600; font-size:26px; letter-spacing:5px; padding:16px 30px; border-radius:999px; }
+#tagBefore { background:var(--blush); color:var(--red); }
+#tagAfter { background:var(--mint); color:var(--green); }
+
+/* window card */
+.win { left:var(--pad); right:var(--pad); background:#fff; border-radius:36px; box-shadow:0 30px 70px rgba(43,45,39,.16); overflow:hidden; }
+.win .bar { height:74px; background:#EFE8E2; display:flex; align-items:center; padding:0 30px; gap:12px; }
+.win .bar i { width:18px; height:18px; border-radius:50%; background:#D9CFC7; display:block; }
+.win .bar span { margin-left:18px; font-weight:500; font-size:28px; color:var(--ink-2); }
+
+/* hook */
+#hookTitle { top:330px; left:var(--pad); right:var(--pad); font-size:132px; color:var(--green); }
+#hookTitle .red { color:var(--red); }
+
+/* files */
+#files { top:690px; height:720px; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:26px; padding:34px; }
+.file { background:#FAF7F4; border-radius:22px; padding:24px 20px; height:180px; display:flex; flex-direction:column; justify-content:space-between; }
+.file .pdf { width:58px; height:70px; border-radius:10px; background:var(--red); color:#fff; font-weight:600; font-size:20px; display:grid; place-items:center; }
+.file .nm { font-weight:500; font-size:25px; color:var(--ink); line-height:1.2; word-break:break-all; }
+#count { right:100px; top:1330px; background:var(--red); color:#fff; font-weight:600; font-size:34px; padding:16px 30px; border-radius:999px; }
+
+/* sheet */
+#sheet { top:420px; }
+table { width:100%; border-collapse:collapse; font-size:30px; }
+th { text-align:left; font-weight:600; color:var(--ink-3); font-size:24px; letter-spacing:2px; padding:22px 26px; background:#FAF7F4; }
+td { padding:24px 26px; border-top:2px solid #F1EBE5; color:var(--ink); white-space:nowrap; }
+td.q { color:var(--red); font-weight:600; }
+tr.bad td { background:var(--blush); }
+#stale { left:var(--pad); top:1210px; color:var(--red); font-weight:600; font-size:36px; }
+
+/* form */
+#form { top:420px; }
+.fields { padding:40px 44px 48px; display:grid; grid-template-columns:1fr 1fr; gap:28px 30px; }
+.fields h3 { grid-column:1/-1; font-family:"Fraunces"; font-weight:600; font-size:52px; color:var(--ink); }
+.fld label { display:block; font-size:24px; font-weight:500; color:var(--ink-3); margin-bottom:10px; }
+.fld div { border:2px solid #E4DDD6; border-radius:14px; height:74px; padding:0 22px; display:flex; align-items:center; font-size:30px; color:var(--ink); }
+.fld.wide { grid-column:1/-1; }
+.caret { display:inline-block; width:3px; height:36px; background:var(--ink); margin-left:2px; }
+#formNo { right:100px; top:1250px; background:var(--red); color:#fff; font-weight:600; font-size:34px; padding:16px 30px; border-radius:999px; }
+
+/* switch */
+#s_switch { background:var(--green); }
+#s_switch .serif { position:absolute; left:var(--pad); right:var(--pad); top:640px; color:#fff; font-size:128px; }
+#s_switch .serif .m { color:var(--pill-pink); }
+
+/* product screens */
+.step { top:300px; left:var(--pad); right:var(--pad); display:flex; align-items:center; gap:22px; }
+.step .n { width:72px; height:72px; border-radius:50%; background:var(--green); color:#fff; font-family:"Fraunces"; font-size:42px; display:grid; place-items:center; }
+.step .t { font-family:"Fraunces"; font-weight:600; font-size:64px; color:var(--green); letter-spacing:-1px; }
+.shot { left:var(--pad); right:var(--pad); top:420px; height:960px; background:#fff; border-radius:36px; overflow:hidden; box-shadow:0 30px 70px rgba(43,45,39,.18); }
+.shot img { position:absolute; left:0; top:0; width:1280px; height:704px; transform-origin:0 0; }
+
+/* end */
+
+#s_cta .logo { position:absolute; left:50%; top:330px; transform:translateX(-50%); }
+#s_cta .logo .mark { width:110px; height:110px; font-size:72px; border-radius:24px; }
+#s_cta .logo .word { font-size:84px; }
+.no { position:absolute; left:0; right:0; text-align:center; font-family:"Fraunces"; font-weight:600; font-size:96px; color:var(--ink-3); }
+.no s { text-decoration:none; position:relative; }
+.no s::after { content:""; position:absolute; left:-8px; right:-8px; top:54%; height:10px; background:var(--red); border-radius:6px; transform-origin:0 50%; transform:scaleX(var(--k,0)); }
+#ctaName { top:900px; left:0; right:0; text-align:center; font-size:112px; color:var(--green); }
+#ctaFree { top:1050px; left:0; right:0; text-align:center; font-size:44px; font-weight:500; color:var(--ink-2); }
+#ctaPill { top:1150px; left:50%; transform:translateX(-50%); background:var(--green); color:#fff; font-weight:600; font-size:52px; padding:26px 54px; border-radius:999px; white-space:nowrap; }
+#ctaWhere { top:1300px; left:0; right:0; text-align:center; font-size:32px; color:var(--ink-3); }
+
+/* captions: read-along, current word highlighted */
+#cap { left:var(--pad); right:var(--pad); top:1450px; text-align:center; font-weight:600; font-size:60px; line-height:1.25; color:var(--green); z-index:6; }
+#cap span { border-radius:10px; padding:0 6px; }
+#cap span.now { background:var(--highlight); }
+</style></head>
+<body>
+<div id="top" class="abs"><div class="logo"><div class="mark">P</div><div class="word">Prept</div></div>
+  <div><div id="tagBefore" class="tag">BEFORE</div><div id="tagAfter" class="tag" style="display:none">WITH PREPT</div></div></div>
+
+<div class="scene" id="s_hook">
+  <div id="hookTitle" class="abs serif">Your job hunt<br><span class="red">right now.</span></div>
+  <div id="files" class="abs win"><div class="bar"><i></i><i></i><i></i><span>Job search › Resumes</span></div>
+    <div class="grid" id="grid"></div></div>
+  <div id="count" class="abs">7 versions</div>
+</div>
+
+<div class="scene" id="s_sheet">
+  <div id="sheet" class="abs win"><div class="bar"><i></i><i></i><i></i><span>applications.xlsx</span></div>
+    <table><tr><th>COMPANY</th><th>ROLE</th><th>APPLIED</th><th>DATE</th></tr>
+      <tr><td>Stripe</td><td>Product Manager</td><td>Yes</td><td>Oct 2</td></tr>
+      <tr><td>Notion</td><td>PM, Growth</td><td class="q">?</td><td class="q">?</td></tr>
+      <tr><td>Figma</td><td>Product Ops</td><td>Yes</td><td>Oct 9</td></tr>
+      <tr><td>Linear</td><td class="q">which role?</td><td></td><td></td></tr>
+      <tr class="bad"><td>Polargrid</td><td>Staff Engineer</td><td class="q">Twice?</td><td class="q">??</td></tr>
+      <tr><td></td><td></td><td></td><td></td></tr></table></div>
+  <div id="stale" class="abs">Last updated 3 weeks ago</div>
+</div>
+
+<div class="scene" id="s_form">
+  <div id="form" class="abs win"><div class="bar"><i></i><i></i><i></i><span>careers.company.com/apply</span></div>
+    <div class="fields"><h3>Apply for this job</h3>
+      <div class="fld"><label>First name</label><div data-v="Alex"></div></div>
+      <div class="fld"><label>Last name</label><div data-v="Rivera"></div></div>
+      <div class="fld wide"><label>Email</label><div data-v="alex.rivera@example.com"></div></div>
+      <div class="fld"><label>Phone</label><div data-v="+1 416 555 0182"></div></div>
+      <div class="fld"><label>Resume</label><div data-v="Resume_final_v7.pdf"></div></div>
+      <div class="fld wide"><label>LinkedIn</label><div data-v="linkedin.com/in/alexrivera"></div></div></div></div>
+  <div id="formNo" class="abs">Form #23 this week</div>
+</div>
+
+<div class="scene" id="s_switch"><div class="serif">Now, the same job,<br>with <span class="m">Prept for Chrome.</span></div></div>
+
+<div id="shots"></div>
+
+<div class="scene" id="s_cta">
+  <div class="logo"><div class="mark">P</div><div class="word">Prept</div></div>
+  <div class="no" style="top:560px"><s id="no1">No folder.</s></div>
+  <div class="no" style="top:690px"><s id="no2">No spreadsheet.</s></div>
+  <div id="ctaName" class="abs serif">Prept for Chrome</div>
+  <div id="ctaFree" class="abs">Free to start. You press Submit.</div>
+  <div id="ctaPill" class="abs">prept.fyi/extension</div>
+  <div id="ctaWhere" class="abs">Works in Chrome, Edge, Brave and Arc</div>
+</div>
+
+<div id="cap" class="abs"></div>
+
+<script>
+const FILES = ["Resume_final.pdf", "Resume_final_v2.pdf", "Resume_FINAL_final.pdf", "Resume_google_v3.pdf",
+  "Resume (1).pdf", "Resume_new_new.pdf", "Resume_final_v7_USE_THIS.pdf"];
+// product screens: image, step label, zoom focus (x, y in the cropped 1280x704 screenshot) and zoom
+const SHOTS = [
+  { beat: "fit", img: "shots/1-fit_c.png", n: "1", t: "Save it, see your fit", fx: 1080, fy: 330, s: 2.15 },
+  { beat: "tailor", img: "shots/2-tailor_c.png", n: "2", t: "A resume for this job", fx: 1080, fy: 290, s: 2.15 },
+  { beat: "fill", img: "shots/3-fill_c.png", n: "3", t: "The form, filled", fx: 440, fy: 360, s: 1.5 },
+  { beat: "applied", img: "shots/4-applied_c.png", n: "4", t: "Marked Applied", fx: 1080, fy: 260, s: 2.15 },
+  { beat: "twice", img: "shots/5-similar_c.png", n: "✓", t: "Never apply twice", fx: 1080, fy: 250, s: 2.15 },
+];
+const FW = 952, FH = 960;   // product screen frame size
+let W, B, END, groups = [];
+const clamp = (x, a = 0, b = 1) => Math.min(Math.max(x, a), b);
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const io = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const beat = id => B.find(b => b.id === id);
+const wordAt = (word, from) => { const k = W.findIndex(w => w.start >= from - 0.05 && w.w.toLowerCase().replace(/[.,]/g, "") === word); return k >= 0 ? W[k].start : from; };
+
+function init(data) {
+  W = data.words; B = data.beats; END = data.end;
+  document.getElementById("grid").innerHTML = FILES.map(f => `<div class="file"><div class="pdf">PDF</div><div class="nm">${f}</div></div>`).join("");
+  document.getElementById("shots").innerHTML = SHOTS.map((s, i) => `<div class="scene" id="s_shot${i}">
+    <div class="abs step"><div class="n">${s.n}</div><div class="t">${s.t}</div></div>
+    <div class="abs shot"><img src="${s.img}"></div></div>`).join("");
+  // caption groups of up to 4 words, never across beats
+  for (const b of B) {
+    const ws = W.map((w, k) => k).filter(k => W[k].start >= b.start - 0.05 && W[k].start < b.end + 0.05);
+    for (let i = 0; i < ws.length; i += 4) groups.push({ ks: ws.slice(i, i + 4), beat: b.id });
+    if (groups.length > 1 && groups.at(-1).ks.length === 1 && groups.at(-2).beat === b.id) groups.at(-2).ks.push(groups.pop().ks[0]);
+  }
+  T.spread = wordAt("spreadsheet", beat("mess").start) - 0.5;
+  T.form = wordAt("same", beat("mess").start + 3) - 0.35;
+  return { words: W.length, bound: W.length, unbound: [] };
+}
+const T = {};
+
+function show(id, t0, t1, t) {   // fade a scene in at t0 and out at t1
+  const el = document.getElementById(id);
+  const o = Math.min(ease((t - t0) / 0.3), 1 - clamp((t - (t1 - 0.25)) / 0.25));
+  el.style.display = o <= 0 ? "none" : "block";
+  el.style.opacity = o;
+  return { el, p: t - t0 };
+}
+
+function seek(t) {
+  const mess = beat("mess"), sw = beat("switch"), cta = beat("cta");
+  // top bar tag
+  document.getElementById("tagBefore").style.display = t < sw.start ? "block" : "none";
+  document.getElementById("tagAfter").style.display = t >= sw.start + 2.5 ? "block" : "none";
+  document.getElementById("top").style.opacity = (t >= sw.start - 0.2 && t < sw.start + 2.6) || t >= cta.start - 0.2 ? 0 : 1;
+
+  // hook + files piling up
+  const h = show("s_hook", -1, T.spread, t);
+  if (h.el.style.display !== "none") {
+    document.querySelectorAll(".file").forEach((f, i) => {
+      const p = ease((t - 0.6 - i * 0.45) / 0.3);
+      f.style.opacity = p; f.style.transform = `scale(${0.7 + 0.3 * p}) rotate(${(1 - p) * (i % 2 ? 6 : -6)}deg)`;
+    });
+    const c = ease((t - 0.6 - FILES.length * 0.45) / 0.3);
+    document.getElementById("count").style.opacity = c;
+    document.getElementById("count").style.transform = `scale(${0.6 + 0.4 * c})`;
+    document.getElementById("hookTitle").style.transform = `translateY(${(1 - ease(t / 0.4)) * 30}px)`;
+  }
+  // spreadsheet: rows drop in, then the stale warning
+  const sh = show("s_sheet", T.spread, T.form, t);
+  if (sh.el.style.display !== "none") {
+    document.querySelectorAll("#sheet tr").forEach((r, i) => { const p = ease((sh.p - 0.1 - i * 0.18) / 0.3); r.style.opacity = p; });
+    document.getElementById("stale").style.opacity = ease((sh.p - 1.3) / 0.3);
+  }
+  // form: typed out field by field, counter ticks up
+  const fm = show("s_form", T.form, sw.start - 0.1, t);
+  if (fm.el.style.display !== "none") {
+    const cps = 34;  // characters per second
+    let budget = Math.max(0, fm.p - 0.2) * cps, caretPut = false;
+    document.querySelectorAll(".fld div").forEach(d => {
+      const v = d.dataset.v, n = Math.min(v.length, Math.floor(budget));
+      budget -= v.length;
+      const typing = n < v.length && !caretPut;
+      d.innerHTML = v.slice(0, n) + (typing || (!caretPut && n === v.length && budget <= 0) ? '<span class="caret"></span>' : "");
+      if (typing) caretPut = true;
+      d.style.borderColor = n > 0 ? "#C9BFB6" : "#E4DDD6";
+    });
+    const no = 21 + Math.min(2, Math.floor(fm.p / 0.9));
+    document.getElementById("formNo").textContent = `Form #${no} this week`;
+  }
+  // switch
+  const s = show("s_switch", sw.start - 0.15, beat("fit").start - 0.1, t);
+  if (s.el.style.display !== "none") s.el.querySelector(".serif").style.transform = `translateY(${(1 - ease(s.p / 0.5)) * 50}px)`;
+  // product screens: overview, then push in to the part that matters
+  SHOTS.forEach((sh, i) => {
+    const b = beat(sh.beat), next = SHOTS[i + 1] ? beat(SHOTS[i + 1].beat).start : cta.start;
+    const sc = show(`s_shot${i}`, b.start - 0.15, next - 0.1, t);
+    if (sc.el.style.display === "none") return;
+    const s0 = FW / 1280, z = io((sc.p - 0.35) / 1.1);
+    const s1 = sh.s, sNow = s0 + (s1 - s0) * z;
+    const x0 = 0, y0 = (FH - 704 * s0) / 2;
+    const x1 = FW / 2 - sh.fx * s1, y1 = FH / 2 - sh.fy * s1;
+    const cx = Math.min(0, Math.max(FW - 1280 * s1, x1)), cy = y1;
+    const x = x0 + (cx - x0) * z, y = y0 + (cy - y0) * z;
+    sc.el.querySelector("img").style.transform = `translate(${x}px, ${y}px) scale(${sNow})`;
+    sc.el.querySelector(".step").style.transform = `translateY(${(1 - ease(sc.p / 0.4)) * 24}px)`;
+  });
+  // end card
+  const e = show("s_cta", cta.start - 0.15, Infinity, t);
+  if (e.el.style.display !== "none") {
+    const at = w => wordAt(w, cta.start);
+    document.getElementById("no1").style.setProperty("--k", ease((t - at("folder") - 0.25) / 0.3));
+    document.getElementById("no2").style.setProperty("--k", ease((t - at("spreadsheet") - 0.35) / 0.3));
+    [["ctaName", at("prept") - 0.1], ["ctaFree", at("free") - 0.1], ["ctaPill", at("dot") - 0.6], ["ctaWhere", at("free") + 0.8]].forEach(([id, a]) => {
+      const p = ease((t - a) / 0.35), el = document.getElementById(id);
+      el.style.opacity = p;
+      el.style.translate = `0 ${(1 - p) * 30}px`;
+    });
+    document.querySelectorAll(".no").forEach((n, i) => { const p = ease((t - cta.start - i * 0.5) / 0.35); n.style.opacity = p; });
+  }
+  // captions (not on the switch or end card, where the words are already on screen)
+  const g = groups.find(g => t >= W[g.ks[0]].start - 0.05 && t < (W[g.ks.at(-1)].end + 0.3));
+  const cap = document.getElementById("cap");
+  const hide = !g || g.beat === "switch" || g.beat === "cta" || g.beat === "hook";
+  cap.innerHTML = hide ? "" : g.ks.map(k => `<span class="${t >= W[k].start - 0.04 && t < W[k].end + 0.1 ? "now" : ""}">${W[k].w}</span>`).join(" ");
+}
+</script>
+</body></html>

@@ -1,0 +1,18 @@
+{
+  "slug": "fight-back-presenter",
+  "topic": "The job market is brutal. Find where your gap is.",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "scene": "presenter/scene.html",
+  "presenter_frames": "out/fight-back-presenter/frames",
+  "internal_test_only": "Presenter footage is LivePortrait's sample clip d13 (research use only). Never publish.",
+  "beats": [
+    { "id": "hook", "narration": "The job market is brutal right now." },
+    { "id": "silence", "narration": "You apply to fifty jobs. Software reads your resume before any human does. And you never hear back." },
+    { "id": "turn", "narration": "So stop guessing. Find out where the gap is." },
+    { "id": "resume", "narration": "Is it your resume? Prept checks it the way that software does." },
+    { "id": "answers", "narration": "Is it your answers? Practise out loud and get a score out of ten." },
+    { "id": "debrief", "narration": "Already had the interview? Prept shows you the exact moment it slipped." },
+    { "id": "cta", "narration": "Don't let a machine decide your future. Fight back, at prept dot f y i." }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "slug": "maya-flags-3",
+  "topic": "Red flag, green flag: \"My last boss was the problem.\" then the Mock room",
+  "scene": "maya-flags/scene.html",
+  "presenter_frames": "out/maya-flags-3/frames",
+  "fps": 24,
+  "tail": 1.6,
+  "note": "Assets come from maya-flags/build.py: part 1 is the raw clip, part 2 is new lines in a clone of the same voice.",
+  "clips": {
+    "maya": "prept-7.mp4",
+    "candidate": "prept-5.mp4"
+  },
+  "vars": {
+    "quote": "My last boss was the problem.",
+    "flag": "red",
+    "why": [
+      "I'm your next boss."
+    ],
+    "ask": "Why did you leave your last role?",
+    "reply": "I wanted more ownership than the role could give.",
+    "topic": "Why you left",
+    "note": "No blame. The reason is still vague.",
+    "fix": "Say what you want next."
+  },
+  "part1": {
+    "intro": [
+      0,
+      70
+    ],
+    "answer": [
+      220,
+      292
+    ],
+    "verdict_at": 10.96
+  },
+  "candidate": {
+    "from": 120,
+    "to": 242
+  },
+  "voiceover": {
+    "model": "mlx-community/chatterbox-turbo-fp16",
+    "ref": {
+      "from": 4.3,
+      "to": 15.0
+    },
+    "lead": 0.3,
+    "gap": 0.22,
+    "lines": [
+      {
+        "id": "mock",
+        "say": "Master your interview practice in the Mock Room."
+      },
+      {
+        "id": "call",
+        "say": "It's a live video and audio call with me, Maya."
+      },
+      {
+        "id": "questions",
+        "say": "Real interview questions, answered out loud."
+      },
+      {
+        "id": "score",
+        "say": "Then you see exactly how you performed."
+      },
+      {
+        "id": "cta",
+        "say": "Try it free, at prept dot F Y I."
+      }
+    ],
+    "takes": "out/maya-flags"
+  },
+  "post_text": {
+    "instagram": "\"My last boss was the problem.\" Red flag. The person hearing it is your next boss.\n\nFind out how your answers land before the real interview: a live video and audio call with Maya in the Mock room, then a score on how you did.\n\nSend this to someone with an interview coming up.\n\nTry it free at prept.fyi\n\n#interviewtips #jobinterview #jobsearch #interviewprep #careeradvice",
+    "tiktok": "\"My last boss was the problem.\" Red flag. Practise your answer on a live call with Maya. #interviewtips #jobinterview #careertok #interviewprep",
+    "linkedin": "\"My last boss was the problem.\"\n\nRed flag. The person hearing it is your next boss.\n\nYou only find out how an answer lands by saying it out loud to someone who asks follow-up questions.\n\nThat is what the Mock room in Prept is: a live video and audio call with Maya, real interview questions, and a score on how you performed.\n\nWhich interview answer do you wish you could take back?\n\nTry it free: prept.fyi"
+  }
+}
